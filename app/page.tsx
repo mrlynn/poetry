@@ -1,69 +1,76 @@
-import Image from "next/image";
-import styles from "./page.module.css";
+import Box from "@mui/material/Box";
+import Container from "@mui/material/Container";
+import Stack from "@mui/material/Stack";
+import Typography from "@mui/material/Typography";
+import Grid from "@mui/material/Grid";
+import PoemCard from "./poems/poem-card";
+import { createTheme } from "@mui/material/styles";
+import { getPoems } from "@/lib/data";
+
+// Defined here so the rule below is a plain value rather than a callback
+// passed from a Server Component into the client theme provider.
+const { palette } = createTheme();
+const ruleGradient = `linear-gradient(90deg, ${palette.primary.main} 0%, transparent 100%)`;
 
 export default function Home() {
+  const poems = getPoems();
+
   return (
-    <div className={styles.page}>
-      <main className={styles.main}>
-        <Image
-          className={styles.logo}
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
+    <Container maxWidth="md" sx={{ py: { xs: 8, sm: 12, md: 16 } }}>
+      <Stack spacing={{ xs: 6, sm: 8 }}>
+        <Stack spacing={2.5}>
+          <Typography
+            variant="subtitle1"
+            sx={{ color: "primary.main", fontSize: 11 }}
+          >
+            Collected works
+          </Typography>
+
+          <Typography
+            variant="h1"
+            component="h1"
+            sx={{
+              fontFamily: "var(--font-fraunces), Georgia, serif",
+              fontSize: { xs: "2.5rem", sm: "3.5rem" },
+            }}
+          >
+            Poetry
+          </Typography>
+
+          <Typography
+            sx={{
+              color: "text.secondary",
+              maxWidth: 460,
+              lineHeight: 1.75,
+              fontSize: "1.05rem",
+            }}
+          >
+            Quiet pieces about night, beginnings, and the space between them.
+          </Typography>
+        </Stack>
+
+        <Box
+          sx={{
+            height: 1,
+            background: ruleGradient,
+            opacity: 0.35,
+          }}
         />
-        <div className={styles.intro}>
-          <h1>
-            To get started, edit the{" "}
-            <code className={styles.code}>page.tsx</code> file.
-          </h1>
-          <p>
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className={styles.ctas}>
-          <a
-            className={styles.primary}
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className={styles.logo}
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className={styles.secondary}
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+
+        {poems.length === 0 ? (
+          <Typography sx={{ color: "text.secondary" }}>
+            No poems yet.
+          </Typography>
+        ) : (
+          <Grid container spacing={{ xs: 2.5, sm: 3 }}>
+            {poems.map((poem) => (
+              <Grid key={poem.slug} size={{ xs: 12, sm: 6 }}>
+                <PoemCard poem={poem} />
+              </Grid>
+            ))}
+          </Grid>
+        )}
+      </Stack>
+    </Container>
   );
 }

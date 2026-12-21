@@ -1,0 +1,7 @@
+# Private poems stored as environment variables.
+# Each POEM_<SLUG> contains the full poem JSON.
+# Example (the slug becomes the part after POEM_, in uppercase):
+# POEM_THE_UNPUBLISHED_ROOM='{"slug":"the-unpublished-room","title":"The Unpublished Room",...}'
+#
+# This file is gitignored. For Vercel, add these as environment variables
+# in the project settings instead.

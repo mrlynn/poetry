@@ -1,0 +1,23 @@
+{
+  "slug": "field-notes",
+  "title": "Field Notes",
+  "author": "Michael Lynn",
+  "date": "2026-12-21",
+  "tags": ["process", "work"],
+  "notes": "A short one for the collection — three stanzas, no rhyme.",
+  "stanzas": [
+    [
+      "Everything I know I learned",
+      "from a machine that would not load,",
+      "and from the long afternoon",
+      "that taught me patience is a kind of love."
+    ],
+    [
+      "There is a file somewhere in this work",
+      "with my name misspelled in it.",
+      "I have decided to leave it.",
+      "It is the only mistake I want to keep."
+    ],
+    ["Ask me again tomorrow.", "I will probably have a better answer."]
+  ]
+}

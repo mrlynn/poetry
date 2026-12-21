@@ -1,0 +1,10 @@
+{
+  "slug": "hello-world",
+  "title": "Hello, World",
+  "date": "2026-12-21",
+  "tags": ["first", "hello"],
+  "stanzas": [
+    ["A blank page hums in the quiet dark,", "a cursor blinking like a heart."],
+    ["We type the first line into being —", "hello, world, and everything."]
+  ]
+}
